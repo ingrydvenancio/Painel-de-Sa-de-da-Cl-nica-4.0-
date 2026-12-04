@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<!-- GitHub: https://github.com/ingrydvenancio/Painel-de-Sa-de-da-Cl-nica-4.0-.git | Vídeo: https://www.youtube.com/watch?v=pYv4LieM8d0 -->
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Saúde da Clínica 4.0</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="app.js"></script>
+</head>
+<body>
+<main class="container">
+    <header>
+        <p class="marca">CLÍNICA DE BEM-ESTAR</p>
+        <h1>Painel de Saúde 4.0</h1>
+        <p>Cadastro, acompanhamento e indicadores de saúde</p>
+        <p id="identificacao" class="identificacao">Identificação do(a) aluno(a)</p>
+    </header>
+
+    <section class="painel">
+        <h2>Cadastro de paciente</h2>
+        <form id="form-paciente">
+            <div class="grade">
+                <div class="campo">
+                    <label for="nome">Nome completo</label>
+                    <input id="nome" type="text" placeholder="Ex.: Maria Silva" required>
+                </div>
+                <div class="campo">
+                    <label for="tipo">Tipo de atendimento</label>
+                    <select id="tipo" required>
+                        <option value="Particular">Particular</option>
+                        <option value="Convenio">Convênio</option>
+                    </select>
+                </div>
+                <div class="campo" id="campo-carteirinha" hidden>
+                    <label for="carteirinha">Número da carteirinha</label>
+                    <input id="carteirinha" type="text" placeholder="Número do convênio">
+                </div>
+                <div class="campo" id="campo-valor-consulta">
+                    <label for="valor-consulta">Valor da consulta (R$)</label>
+                    <input id="valor-consulta" type="number" min="0.01" step="0.01" value="150.00" required>
+                    <small>Pacientes fora do peso normal recebem 15% de desconto.</small>
+                </div>
+                <div class="campo">
+                    <label for="cep">CEP</label>
+                    <input id="cep" type="text" inputmode="numeric" maxlength="9" placeholder="00000-000" required>
+                    <small>Ao sair do campo, o endereço será consultado no ViaCEP.</small>
+                </div>
+                <div class="campo">
+                    <label for="cidade">Cidade / UF</label>
+                    <input id="cidade" type="text" placeholder="Preenchido pelo ViaCEP" readonly required>
+                </div>
+                <div class="campo">
+                    <label for="altura">Altura (m ou cm)</label>
+                    <input id="altura" type="text" inputmode="decimal" placeholder="Ex.: 1,60 ou 160" required>
+                    <small>Informe em metros (1,60) ou centímetros (160).</small>
+                </div>
+                <div class="campo">
+                    <label for="peso">Peso (kg)</label>
+                    <input id="peso" type="text" inputmode="decimal" placeholder="Ex.: 90 ou 90,5" required>
+                    <small>Use ponto ou vírgula para os decimais.</small>
+                </div>
+            </div>
+            <button type="submit">Cadastrar paciente</button>
+        </form>
+    </section>
+
+    <section class="painel">
+        <h2>Relatório de pacientes</h2>
+        <div class="tabela-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nome</th><th>Tipo</th><th>Cidade / UF</th><th>Altura</th>
+                        <th>Peso</th><th>IMC</th><th>Classificação</th><th>Resumo do atendimento</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela-corpo"></tbody>
+            </table>
+        </div>
+        <p id="estatisticas" class="estatisticas">Pacientes: 0 | IMC médio: 0.00</p>
+    </section>
+
+    <section class="painel explicacao">
+        <h2>Painel do desenvolvedor: entendendo o JSON</h2>
+        <h3>O que é JSON?</h3>
+        <p>JSON (JavaScript Object Notation) é um formato leve de troca de dados. Ele organiza as informações em pares de chave e valor, por exemplo: <code>{"localidade":"São Paulo","uf":"SP"}</code>.</p>
+        <h3>Como a requisição funciona no navegador?</h3>
+        <p>O <code>fetch()</code> faz uma requisição à internet de forma assíncrona. Com <code>async</code> e <code>await</code>, o JavaScript espera a resposta sem bloquear a página nem precisar recarregá-la.</p>
+        <h3>Como o JavaScript utiliza a resposta?</h3>
+        <p>O método <code>resposta.json()</code> interpreta o conteúdo recebido e o transforma em um objeto JavaScript. Assim, podemos acessar propriedades como <code>dados.localidade</code> e <code>dados.uf</code> para preencher a cidade e o estado.</p>
+    </section>
+
+    <footer>Projeto acadêmico • Painel de Saúde da Clínica 4.0</footer>
+</main>
+</body>
+</html>
